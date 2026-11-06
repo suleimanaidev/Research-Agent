@@ -1,0 +1,147 @@
+[
+  {
+    "title": "Cache Replacement Policies Explained for System Performance | Aerospike",
+    "url": "https://aerospike.com/blog/cache-replacement-policies",
+    "content_preview": "Another advanced approach is multi-queue algorithms, such as 2Q, which use multiple queues to filter out transient versu..."
+  },
+  {
+    "title": "Caching Essentials: Types, Strategies, and Best Practices | by Dr. Yaroslav Zhbankov | Medium",
+    "url": "https://medium.com/@yaroslavzhbankov/caching-essentials-types-strategies-and-best-practices-459493cc47d9",
+    "content_preview": "### Cache Hit Ratio vs. Eviction Policies\n\nCache hit ratio (the proportion of requests served from the cache) directly i..."
+  },
+  {
+    "title": "Caching Series: Eviction Policies Explained | Nikhil Garg posted on the topic | LinkedIn",
+    "url": "https://www.linkedin.com/posts/nikhilgarg-dev_caching-series-when-cache-space-runs-out-activity-7349399611289030656-LH0e",
+    "content_preview": "Caching Series: When cache space runs out, who stays and who goes? Your eviction policy decides. Storing everything fore..."
+  },
+  {
+    "title": "Caching Strategies: Cache-Aside, Write-Through & Eviction",
+    "url": "https://mechanicalsnail.com/posts/caching",
+    "content_preview": "A survey of production caching strategies: cache-aside, read-through, write-through and write-back, LRU and friends as e..."
+  },
+  {
+    "title": "Cache Eviction Policies | System Design Interview | LRU LFU FIFO TTL",
+    "url": "https://www.youtube.com/watch?v=ZqI7i3v4baQ",
+    "content_preview": "Least Frequently Used (LFU) \u2013 Removes the item with the lowest access count. \u2705 Great for predictable patterns \u274c High tra..."
+  },
+  {
+    "title": "Comparative Evaluation of Cache Replacement Algorithms for Time-Bounded Stale-Tolerant Data Workloads | IJSRT Journal",
+    "url": "https://www.ijsrtjournal.com/article/comparative-evaluation-of-cache-replacement-algorithms-for-time-bounded-stale-tolerant-data-workloads",
+    "content_preview": "We implement LRU, LFU, FIFO, MRU, LIFO, CLOCK, and ARC behind a single Policy interface that exposes on\\_access, on\\_ins..."
+  },
+  {
+    "title": "Choosing the Right Cache Strategy: Writing, Eviction, and Invalidation Based on Your Requirements - DEV Community",
+    "url": "https://dev.to/nk_sk_6f24fdd730188b284bf/choosing-the-right-cache-strategy-writing-eviction-and-invalidation-based-on-your-requirements-45md",
+    "content_preview": "Now let\u2019s put it all together.\n\n| Requirement | Cache Write | Eviction Policy | Invalidation Strategy |\n ---  --- |\n| Hi..."
+  },
+  {
+    "title": "Cache performance measurement and metric - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Cache_performance_measurement_and_metric",
+    "content_preview": "The critical component in most high-performance computers is the cache. Since the cache exists to bridge the speed gap, ..."
+  },
+  {
+    "title": "A Survey of Cache Simulators",
+    "url": "https://iitdh.ac.in/rajshekar.k/papers/Survey_Of_Cache_Simulators.pdf",
+    "content_preview": "3.13 Cache Metrics During simulation, a cache simulator keeps track of the number of times certain events have occurred ..."
+  },
+  {
+    "title": "Lab tomorrow: HW2 office hours!",
+    "url": "https://cs.pomona.edu/classes/cs181ca/lectures/lec21-cache-performance.pdf",
+    "content_preview": "CS181CA-PO: Computer Architecture Spring 2026, Cache Performance 2 Image Credit:  upmem-raises-7m-to-revolutionize-ai-an..."
+  },
+  {
+    "title": "cds-caching/docs/metrics-guide.md at main \u00b7 mikezaschka/cds-caching \u00b7 GitHub",
+    "url": "https://github.com/mikezaschka/cds-caching/blob/main/docs/metrics-guide.md",
+    "content_preview": "#### Performance Metrics\n\n hitRatio: Hit rate as a percentage (hits / totalRequests)\n throughput: Requests per second\n e..."
+  },
+  {
+    "title": "Cache Hit Rate: What It Measures and When It Misleads | Aerospike",
+    "url": "https://aerospike.com/blog/cache-hit-rate",
+    "content_preview": "hit rate = hits \u00f7 (hits + misses)\n\nA system that serves 90 requests from cache out of 100 total cache requests has a hit..."
+  },
+  {
+    "title": "Performance evaluation of virtual memory page sizes and ...",
+    "url": "https://kth.diva-portal.org/smash/get/diva2:1985698/FULLTEXT01.pdf",
+    "content_preview": "General Performance Metrics \u2022 Simulated time in seconds : simSeconds L1 Data Cache (DCache) \u2022 Overall hits: dcache.overa..."
+  },
+  {
+    "title": "Drop hit ratio as cache measure, now!",
+    "url": "https://medium.com/pipedrive-engineering/drop-hit-ratio-as-cache-measure-now-98970238dbbf",
+    "content_preview": "Caches were created to provide information at high speed and low cost, which is measured by _time_. In my experience, ca..."
+  },
+  {
+    "title": "Cache Warming Explained: Benefits, Pitfalls, and Alternatives | Aerospike",
+    "url": "https://aerospike.com/blog/cache-warming-explained",
+    "content_preview": "## What is cache warming?\n\nTypically, cache warming means loading your caching layer with critical or frequently accesse..."
+  },
+  {
+    "title": "How to Implement Cache Warming Strategies",
+    "url": "https://oneuptime.com/blog/post/2026-01-30-cache-warming-strategies/view",
+    "content_preview": "## Best Practices Summary"
+  },
+  {
+    "title": "Caching Essentials: Types, Strategies, and Best Practices | by Dr. Yaroslav Zhbankov | Medium",
+    "url": "https://medium.com/@yaroslavzhbankov/caching-essentials-types-strategies-and-best-practices-459493cc47d9",
+    "content_preview": "Join Medium for free to get updates from this writer.\n\nAdaptive Caching: Dynamic caching strategy where the system conti..."
+  },
+  {
+    "title": "Driving Cache Replacement with ML-based LeCaR",
+    "url": "https://www.usenix.org/system/files/conference/hotstorage18/hotstorage18-paper-vietri.pdf",
+    "content_preview": "Predicting branchings  and time be-fore re-referencing [13, 14] have been tried; other soft computing techniques such as..."
+  },
+  {
+    "title": "Understanding Cache Warming for Improved CDN Performance - CacheFly Content Delivery Network",
+    "url": "https://www.cachefly.com/news/cache-warming-and-its-impact-on-user-experience",
+    "content_preview": "Cache warming shines especially during traffic spikes, such as during product launches or live events. It ensures that t..."
+  },
+  {
+    "title": "Effective Shaping of Cache Behavior to Workloads",
+    "url": "https://yanniss.github.io/adapt-TR2006.pdf",
+    "content_preview": "For even further bene\ufb01ts, the set sampling and partial tags techniques can be combined. When the leader sets of the SBAR..."
+  },
+  {
+    "title": "Why increasing the hit ratio can hurt cache throughput (2026)",
+    "url": "https://doi.org/10.1007/s11134-026-09986-1",
+    "content_preview": "Authors: Ziyue Qiu, Juncheng Yang, Mor Harchol\u2010Balter \u00b7 0 citations"
+  },
+  {
+    "title": "Cache, process and forward in Information-centric networking (2016)",
+    "url": "https://doi.org/10.70675/466cd77ezed40z4bf4za361z346b025e2945",
+    "content_preview": "Authors: L\u00e9once Mekinda \u00b7 0 citations"
+  },
+  {
+    "title": "Relevance and Evolution of Benchmarking in Computer Systems: A Comprehensive Historical and Conceptual Review (2025)",
+    "url": "https://doi.org/10.3390/computers14120516",
+    "content_preview": "Authors: Isaac Zablah, Lilian Sosa, Antonio Jesus Garcia-Loureiro \u00b7 1 citations"
+  },
+  {
+    "title": "LLMs in Cloud: A Discussion on Architecture, Orchestration, and Inference (2026)",
+    "url": "https://doi.org/10.48550/arxiv.2610.33475",
+    "content_preview": "Authors: Jannatun Noor, Athar Noor Mohammad Rafee, Md. Enamul Haque \u00b7 0 citations"
+  },
+  {
+    "title": "Guiding microservices decomposition through performance and modularity analysis (2025)",
+    "url": "https://doi.org/10.47749/t/unicamp.2025.1519548",
+    "content_preview": "Authors: Gustavo Frederico Temple Pedrosa \u00b7 0 citations"
+  },
+  {
+    "title": "Simple is better? HPC-enabled neural architecture search for energy demand forecasting",
+    "url": "https://openalex.org/W7224733541",
+    "content_preview": "Authors: Jelena Joksimovi\u0107 \u00b7 0 citations"
+  },
+  {
+    "title": "Frontiers of Information Access Experimentation for Research and Education (Dagstuhl Seminar 23031) (2023)",
+    "url": "https://doi.org/10.4230/dagrep.13.1.68",
+    "content_preview": "Authors: Christine Bauer, Ben Carterette, Nicola Ferro \u00b7 27 citations"
+  },
+  {
+    "title": "Why increasing the hit ratio can hurt cache throughput (2026)",
+    "url": "https://doi.org/10.1007/s11134-026-09986-1",
+    "content_preview": "Authors: Ziyue Qiu, Juncheng Yang, Mor Harchol\u2010Balter \u00b7 0 citations"
+  },
+  {
+    "title": "Cache, process and forward in Information-centric networking (2016)",
+    "url": "https://doi.org/10.70675/466cd77ezed40z4bf4za361z346b025e2945",
+    "content_preview": "Authors: L\u00e9once Mekinda \u00b7 0 citations"
+  }
+]
