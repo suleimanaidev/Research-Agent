@@ -1,0 +1,36 @@
+# ── Secrets ───────────────────────────────────────────────────────────────────
+.env
+*.env
+!.env.example
+
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+
+# ── Local data ────────────────────────────────────────────────────────────────
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# ── Node / build output ───────────────────────────────────────────────────────
+node_modules/
+dist/
+frontend/dist/
+
+# ── Local agent tooling ───────────────────────────────────────────────────────
+.opencode/
+
+# ── Generated diagram evidence (keep candidate.json + rendered HTML) ──────────
+.archify/**/review-*/
+.archify/**/visual-check/
+.archify/**/*.delivery.json
+.archify/**/*.finalize.json
+.archify/**/*.finalize-summary.json
+.archify/**/*.browser-check.json
+.archify/**/*.visual-check.*
+.archify/**/candidate.before-*.json
