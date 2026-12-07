@@ -31,7 +31,7 @@ import queue
 import threading
 import time
 
-from fastapi import File, HTTPException, UploadFile
+from fastapi import HTTPException
 from fastapi.responses import Response, StreamingResponse
 
 from app.agent import ResearchState, build_agent, get_stream_queue
@@ -44,11 +44,10 @@ from app.database import (
     list_reports,
     save_report,
 )
-from app.documents import ingest_file, list_documents as list_kb_documents
+from app.documents import list_documents as list_kb_documents
 from app.models import (
     DeleteResponse,
     DocumentListResponse,
-    DocumentUploadResponse,
     HistoryItem,
     HistoryListResponse,
     ResearchRequest,
@@ -505,30 +504,7 @@ def health():
     }
 
 
-# ── Document upload / knowledge base endpoints ────────────────────────────────
-
-async def upload_document(file: UploadFile = File(...)):
-    """
-    Upload a document (PDF / TXT / MD / CSV / JSON) and store it in Qdrant.
-
-    Steps:
-      1. Read the uploaded bytes
-      2. Extract text (PDF via pypdf, others decoded as UTF-8)
-      3. Split into chunks
-      4. Embed each chunk with the local sentence-transformer model
-      5. Upsert vectors into the configured Qdrant collection
-
-    Returns: {filename, chunks, collection}
-    """
-    data = await file.read()
-    filename = file.filename or "upload.txt"
-
-    # Run the CPU-bound ingestion in a thread so we don't block the event loop
-    result = await asyncio.get_running_loop().run_in_executor(
-        None, ingest_file, filename, data
-    )
-    return DocumentUploadResponse(**result)
-
+# ── Read-only knowledge base endpoint ─────────────────────────────────────────
 
 def get_documents():
     """

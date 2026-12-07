@@ -5,10 +5,10 @@
  * The tab bar switches between the Research and History views.
  */
 
-import { FileUp, FlaskConical, History, Search } from 'lucide-react'
+import { FlaskConical, History, Search } from 'lucide-react'
 import { cn } from '../../lib/utils'
 
-type Tab = 'research' | 'history' | 'documents'
+type Tab = 'research' | 'history'
 
 interface HeaderProps {
   activeTab: Tab
@@ -50,13 +50,6 @@ export function Header({ activeTab, onTabChange }: HeaderProps) {
             onClick={onTabChange}
             icon={<History className="w-3.5 h-3.5" />}
             label="History"
-          />
-          <TabButton
-            tab="documents"
-            activeTab={activeTab}
-            onClick={onTabChange}
-            icon={<FileUp className="w-3.5 h-3.5" />}
-            label="Documents"
           />
         </nav>
 

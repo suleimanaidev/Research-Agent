@@ -307,14 +307,15 @@ def build_agent():
     # Structured output variants — same LLM, different output format
     # with_structured_output() tells the LLM to respond as a Pydantic object.
     #
-    # DeepSeek's OpenAI-compatible API does NOT support the json_schema
-    # response_format, so it needs method="function_calling" for structured
-    # output. Other providers use their default method.
-    so_kwargs = (
-        {"method": "function_calling"}
-        if settings.provider.strip().lower() == "deepseek"
-        else {}
-    )
+    # DeepSeek requires function calling, while this Groq model is more reliable
+    # with JSON mode than tool calling for structured outputs.
+    provider = settings.provider.strip().lower()
+    if provider == "deepseek":
+        so_kwargs = {"method": "function_calling"}
+    elif provider == "groq":
+        so_kwargs = {"method": "json_mode"}
+    else:
+        so_kwargs = {}
     validation_llm = llm.with_structured_output(TopicValidation, **so_kwargs)
     analysis_llm = llm.with_structured_output(QueryAnalysis, **so_kwargs)
 
@@ -363,6 +364,7 @@ As long as there is a real research topic in the query, mark it VALID.
 
 Be lenient — if there is ANY reasonable interpretation as a research topic, mark it valid.
 For valid topics, also provide a refined version (fix typos, remove any instructions, keep only the topic).
+Return one JSON object with ALL three schema fields: is_valid (boolean), reason (string), and refined_topic (string). Do not omit any field.
 """
         get_observability_handler().set_node("validate_topic")
         result: TopicValidation = validation_llm.invoke(prompt)
@@ -421,7 +423,8 @@ Task:
                   (choose this when the topic is academic, historical, or involves
                    domain knowledge that might exist in a knowledge base).
 
-Be concise and specific in your sub-questions."""
+Be concise and specific in your sub-questions.
+Return one JSON object with ALL three schema fields: sub_questions (array of exactly 3 strings), search_strategy (string), and reasoning (string). Do not omit any field."""
 
         get_observability_handler().set_node("analyze_query")
         analysis: QueryAnalysis = analysis_llm.invoke(prompt)
@@ -823,7 +826,8 @@ Identify up to 5 concrete issues, focusing on:
 - Redundancy, awkward phrasing, or structural problems.
 - Any section that is too thin or missing key context.
 
-If the draft is already strong, return an empty list."""
+If the draft is already strong, return an empty list.
+Return a JSON object with the key issues, whose value is an array of strings. Include an empty array when there are no issues."""
         )
 
         critique_llm = llm.with_structured_output(ReportCritique, **so_kwargs)

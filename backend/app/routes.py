@@ -33,12 +33,10 @@ from app.api import (
     get_history_report,
     health,
     research,
-    upload_document,
 )
 from app.models import (
     DeleteResponse,
     DocumentListResponse,
-    DocumentUploadResponse,
     HistoryListResponse,
 )
 
@@ -100,17 +98,7 @@ router.add_api_route(
     summary="Health check — verify the server is running",
 )
 
-# ── Document / knowledge base routes ──────────────────────────────────────────
-router.add_api_route(
-    "/documents",
-    upload_document,
-    methods=["POST"],
-    response_model=DocumentUploadResponse,
-    tags=["Documents"],
-    summary="Upload a document into the Qdrant knowledge base",
-    description="Accepts a multipart file (PDF/TXT/MD/CSV/JSON), chunks it, embeds it, and stores it in Qdrant.",
-)
-
+# ── Read-only knowledge base route ────────────────────────────────────────────
 router.add_api_route(
     "/documents",
     get_documents,

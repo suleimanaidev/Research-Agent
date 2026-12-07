@@ -90,25 +90,6 @@ export interface FullReport extends HistoryItem {
   sub_questions: string[]
 }
 
-// ── Documents / knowledge base ────────────────────────────────────────────────
-// Mirrors backend/app/models.py DocumentInfo / DocumentUploadResponse / DocumentListResponse
-
-export interface DocumentInfo {
-  source: string
-  chunks: number
-}
-
-export interface DocumentListResponse {
-  documents: DocumentInfo[]
-  collection: string
-}
-
-export interface DocumentUploadResponse {
-  filename: string
-  chunks: number
-  collection: string
-}
-
 // ── SSE event types ───────────────────────────────────────────────────────────
 // These match the dict shapes emitted by sse_event() in backend/app/api.py.
 // Using a discriminated union (| type) so TypeScript can narrow the type

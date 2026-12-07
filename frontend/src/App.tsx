@@ -34,11 +34,10 @@ import { ReportPanel } from './components/research/ReportPanel'
 import { ResearchInput } from './components/research/ResearchInput'
 import { ThinkingPanel } from './components/research/ThinkingPanel'
 import { HistoryList } from './components/history/HistoryList'
-import { DocumentsPanel } from './components/documents/DocumentsPanel'
 import { useResearch } from './hooks/useResearch'
 import type { FullReport } from './lib/types'
 
-type Tab = 'research' | 'history' | 'documents'
+type Tab = 'research' | 'history'
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<Tab>('research')
@@ -168,13 +167,6 @@ export default function App() {
       {activeTab === 'history' && (
         <div className="flex-1 min-h-0 flex flex-col">
           <HistoryList onViewReport={handleViewHistoryReport} />
-        </div>
-      )}
-
-      {/* DOCUMENTS TAB */}
-      {activeTab === 'documents' && (
-        <div className="flex-1 min-h-0 flex flex-col">
-          <DocumentsPanel />
         </div>
       )}
 

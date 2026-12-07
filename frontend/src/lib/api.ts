@@ -21,8 +21,6 @@
  */
 
 import type {
-  DocumentListResponse,
-  DocumentUploadResponse,
   FullReport,
   HistoryItem,
   SSEEvent,
@@ -176,39 +174,3 @@ export async function downloadPdf(reportId: string, topic: string): Promise<void
 }
 
 
-// ── Documents / knowledge base ────────────────────────────────────────────────
-
-/**
- * Upload a document (PDF / TXT / MD / CSV / JSON) to the Qdrant knowledge base.
- */
-export async function uploadDocument(file: File): Promise<DocumentUploadResponse> {
-  const form = new FormData()
-  form.append('file', file)
-
-  const response = await fetch(`${API_BASE}/documents`, {
-    method: 'POST',
-    body: form,
-  })
-
-  if (!response.ok) {
-    let detail = `Upload failed: ${response.status}`
-    try {
-      const data = await response.json()
-      if (data?.detail) detail = data.detail
-    } catch {
-      /* ignore JSON parse errors */
-    }
-    throw new Error(detail)
-  }
-
-  return response.json() as Promise<DocumentUploadResponse>
-}
-
-/**
- * Fetch the list of documents stored in the Qdrant knowledge base.
- */
-export async function getDocuments(): Promise<DocumentListResponse> {
-  const response = await fetch(`${API_BASE}/documents`)
-  if (!response.ok) throw new Error(`Failed to load documents: ${response.status}`)
-  return response.json() as Promise<DocumentListResponse>
-}

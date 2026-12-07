@@ -96,17 +96,10 @@ class DeleteResponse(BaseModel):
     id: str
 
 
-# ── Document upload / knowledge base models ───────────────────────────────────
-
-class DocumentUploadResponse(BaseModel):
-    """Returned by POST /documents after a file is ingested into Qdrant."""
-    filename: str
-    chunks: int        # Number of text chunks stored
-    collection: str    # Qdrant collection name
-
+# ── Read-only knowledge base models ───────────────────────────────────────────
 
 class DocumentInfo(BaseModel):
-    """A single uploaded document in the knowledge base."""
+    """A single document in the knowledge base."""
     source: str     # Original filename
     chunks: int     # Number of chunks stored
 
