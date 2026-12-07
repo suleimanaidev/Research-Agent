@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Agentic Research Assistant — System Architecture",
+    "locale": "en",
+    "output": ".archify/architecture-research-agent-20261207-151337/research-agent.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/suleimanaidev/Research-Agent.git",
+      "provider": "github",
+      "revision": "6a32411fbfa4eb660920707bfb1224ddddd51478"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "researcher",
+      "type": "external",
+      "label": "Researcher",
+      "sublabel": "Browser user",
+      "icon": "person",
+      "sources": [
+        { "path": "frontend/src/App.tsx", "line": 63, "end_line": 78 },
+        { "path": "frontend/src/components/research/ResearchInput.tsx", "line": 1, "end_line": 80 }
+      ]
+    },
+    {
+      "id": "web-app",
+      "type": "frontend",
+      "label": "React Web App",
+      "sublabel": "Vite · research, live progress, history",
+      "sources": [
+        { "path": "frontend/src/App.tsx", "line": 31, "end_line": 58 },
+        { "path": "frontend/src/lib/api.ts", "line": 48, "end_line": 62 },
+        { "path": "frontend/vite.config.ts", "line": 15, "end_line": 27 }
+      ]
+    },
+    {
+      "id": "fastapi",
+      "type": "backend",
+      "label": "FastAPI Service",
+      "sublabel": "Routes · SSE relay · history · cache",
+      "sources": [
+        { "path": "backend/main.py", "line": 115, "end_line": 143 },
+        { "path": "backend/app/api.py", "line": 104, "end_line": 128 },
+        { "path": "backend/app/api.py", "line": 193, "end_line": 250 }
+      ]
+    },
+    {
+      "id": "research-agent",
+      "type": "backend",
+      "label": "LangGraph Research Agent",
+      "sublabel": "Validate → plan → gather → synthesize → refine",
+      "sources": [
+        { "path": "backend/app/agent.py", "line": 327, "end_line": 450 },
+        { "path": "backend/app/agent.py", "line": 478, "end_line": 638 },
+        { "path": "backend/app/agent.py", "line": 937, "end_line": 987 }
+      ]
+    },
+    {
+      "id": "llm",
+      "type": "external",
+      "label": "Configured LLM Provider",
+      "sublabel": "Gemini · Groq · OpenAI · DeepSeek",
+      "sources": [
+        { "path": "backend/app/agent.py", "line": 244, "end_line": 288 },
+        { "path": "backend/app/config.py", "line": 31, "end_line": 48 }
+      ]
+    },
+    {
+      "id": "tavily",
+      "type": "external",
+      "label": "Tavily Search",
+      "sublabel": "Web results",
+      "sources": [
+        { "path": "backend/app/agent.py", "line": 478, "end_line": 527 }
+      ]
+    },
+    {
+      "id": "openalex",
+      "type": "external",
+      "label": "OpenAlex",
+      "sublabel": "Scholarly works",
+      "sources": [
+        { "path": "backend/app/agent.py", "line": 533, "end_line": 561 },
+        { "path": "backend/app/openalex.py", "line": 15, "end_line": 57 }
+      ]
+    },
+    {
+      "id": "qdrant",
+      "type": "external",
+      "label": "Qdrant Knowledge Base",
+      "sublabel": "Optional · queried when configured",
+      "sources": [
+        { "path": "backend/app/agent.py", "line": 567, "end_line": 635 },
+        { "path": "backend/app/config.py", "line": 54, "end_line": 59 }
+      ]
+    },
+    {
+      "id": "sqlite",
+      "type": "database",
+      "label": "SQLite Report Store",
+      "sublabel": "History · report cache · metrics",
+      "sources": [
+        { "path": "backend/app/database.py", "line": 57, "end_line": 69 },
+        { "path": "backend/app/database.py", "line": 104, "end_line": 153 },
+        { "path": "backend/app/database.py", "line": 197, "end_line": 292 }
+      ]
+    },
+    {
+      "id": "pdf-renderer",
+      "type": "backend",
+      "label": "PDF Renderer",
+      "sublabel": "Markdown + sources → PDF bytes",
+      "sources": [
+        { "path": "backend/app/pdf_generator.py", "line": 189, "end_line": 204 },
+        { "path": "backend/app/api.py", "line": 435, "end_line": 479 }
+      ]
+    },
+    {
+      "id": "report-files",
+      "type": "database",
+      "label": "Local Report Exports",
+      "sublabel": "Markdown report + sources JSON",
+      "sources": [
+        { "path": "backend/app/agent.py", "line": 886, "end_line": 915 },
+        { "path": "backend/app/tools.py", "line": 19, "end_line": 48 }
+      ]
+    }
+  ],
+  "connections": [
+    { "id": "researcher-ui", "from": "researcher", "to": "web-app", "label": "submits topics · reads reports" },
+    { "id": "ui-research-request", "from": "web-app", "to": "fastapi", "label": "POST /research · JSON request" },
+    { "id": "api-sse-response", "from": "fastapi", "to": "web-app", "label": "SSE progress · report · summary", "variant": "emphasis" },
+    { "id": "ui-history-request", "from": "web-app", "to": "fastapi", "label": "GET /history · report · PDF; DELETE report" },
+    { "id": "api-cache-store", "from": "fastapi", "to": "sqlite", "label": "cache lookup · history reads/writes" },
+    { "id": "cache-hit", "from": "sqlite", "to": "fastapi", "label": "fresh cached report (unless refresh forced)", "variant": "dashed" },
+    { "id": "api-run-agent", "from": "fastapi", "to": "research-agent", "label": "cache miss or force refresh" },
+    { "id": "agent-progress", "from": "research-agent", "to": "fastapi", "label": "queued node updates + report tokens" },
+    { "id": "agent-llm-request", "from": "research-agent", "to": "llm", "label": "validation · planning · report prompts" },
+    { "id": "llm-agent-response", "from": "llm", "to": "research-agent", "label": "decisions · generated report text" },
+    { "id": "agent-tavily-query", "from": "research-agent", "to": "tavily", "label": "search sub-questions" },
+    { "id": "tavily-agent-results", "from": "tavily", "to": "research-agent", "label": "web results" },
+    { "id": "agent-openalex-query", "from": "research-agent", "to": "openalex", "label": "academic search queries" },
+    { "id": "openalex-agent-results", "from": "openalex", "to": "research-agent", "label": "paper metadata" },
+    { "id": "agent-qdrant-query", "from": "research-agent", "to": "qdrant", "label": "embed topic + query (when configured)", "variant": "dashed" },
+    { "id": "qdrant-agent-results", "from": "qdrant", "to": "research-agent", "label": "matching document chunks", "variant": "dashed" },
+    { "id": "api-pdf-render", "from": "fastapi", "to": "pdf-renderer", "label": "report fetched by ID · render PDF" },
+    { "id": "pdf-api-bytes", "from": "pdf-renderer", "to": "fastapi", "label": "PDF response bytes" },
+    { "id": "agent-local-export", "from": "research-agent", "to": "report-files", "label": "write .md + sources.json" }
+  ]
+}
